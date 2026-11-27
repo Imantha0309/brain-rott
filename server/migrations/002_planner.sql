@@ -1,0 +1,31 @@
+ALTER TABLE settings ADD COLUMN day_start TEXT NOT NULL DEFAULT '06:00';
+ALTER TABLE settings ADD COLUMN day_end TEXT NOT NULL DEFAULT '22:00';
+
+CREATE TABLE IF NOT EXISTS planner_answers (
+  user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  answers TEXT NOT NULL DEFAULT '{}',
+  updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS plans (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  date TEXT NOT NULL,
+  answers TEXT NOT NULL,
+  blocks TEXT NOT NULL,
+  reasons TEXT NOT NULL,
+  warnings TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  applied_at TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_plans_user_created ON plans(user_id, created_at DESC, id DESC);
+
+CREATE TABLE IF NOT EXISTS plan_snapshots (
+  plan_id INTEGER PRIMARY KEY REFERENCES plans(id) ON DELETE CASCADE,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  date TEXT NOT NULL,
+  prefix TEXT NOT NULL,
+  tasks TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);

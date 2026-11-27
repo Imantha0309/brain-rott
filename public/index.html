@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1A1A">
+  <meta name="description" content="A daily timetable and progress tracker for one person.">
+  <title>Brain Upgrade</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/dropdown.css">
+  <link rel="stylesheet" href="/css/planner.css">
+  <link rel="stylesheet" href="/css/motion.css">
+  <link rel="stylesheet" href="/css/bubbles.css">
+  <link rel="stylesheet" href="/css/loading.css">
+  <script type="module" src="/js/ui.js"></script>
+</head>
+<body class="is-loading">
+  <div id="loader" class="loader" role="status" aria-live="polite">
+    <div class="loader__sky" aria-hidden="true">
+      <div class="loader__wind"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <svg class="loader__angel" viewBox="0 0 180 220" aria-hidden="true">
+        <ellipse class="loader__halo" cx="90" cy="30" rx="30" ry="7"></ellipse>
+        <path class="loader__wing loader__wing--left" d="M78 76C48 45 20 58 12 106c22-12 40-8 66 12Z"></path>
+        <path class="loader__wing loader__wing--right" d="M102 76c30-31 58-18 66 30-22-12-40-8-66 12Z"></path>
+        <path class="loader__dress" d="M90 62c13 0 22 11 22 25l10 78c-21 13-43 13-64 0l10-78c0-14 9-25 22-25Z"></path>
+        <circle class="loader__face" cx="90" cy="50" r="17"></circle>
+        <path class="loader__hair" d="M72 50c0-16 8-25 18-25s18 9 18 25c-6-8-12-11-18-11s-12 3-18 11Z"></path>
+      </svg>
+      <div class="loader__clouds">
+        <svg class="loader__cloud loader__cloud--1" viewBox="0 0 120 70" aria-hidden="true"><path d="M20 58C9 58 0 51 0 42s9-16 20-16c4-14 17-24 31-24 13 0 24 8 29 19 3-1 6-1 9-1 12 0 21 9 21 20 0 10-9 18-21 18H20Z"></path></svg>
+        <svg class="loader__cloud loader__cloud--2" viewBox="0 0 120 70" aria-hidden="true"><path d="M20 58C9 58 0 51 0 42s9-16 20-16c4-14 17-24 31-24 13 0 24 8 29 19 3-1 6-1 9-1 12 0 21 9 21 20 0 10-9 18-21 18H20Z"></path></svg>
+        <svg class="loader__cloud loader__cloud--3" viewBox="0 0 120 70" aria-hidden="true"><path d="M20 58C9 58 0 51 0 42s9-16 20-16c4-14 17-24 31-24 13 0 24 8 29 19 3-1 6-1 9-1 12 0 21 9 21 20 0 10-9 18-21 18H20Z"></path></svg>
+        <svg class="loader__cloud loader__cloud--4" viewBox="0 0 120 70" aria-hidden="true"><path d="M20 58C9 58 0 51 0 42s9-16 20-16c4-14 17-24 31-24 13 0 24 8 29 19 3-1 6-1 9-1 12 0 21 9 21 20 0 10-9 18-21 18H20Z"></path></svg>
+      </div>
+    </div>
+    <div class="loader__copy">
+      <p class="loader__eyebrow">Brain Upgrade</p>
+      <p class="loader__status" data-role="loading-status">Getting things ready</p>
+      <p class="loader__count" data-role="loading-count">0 / 4</p>
+    </div>
+  </div>
+
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient__paper"></div>
+    <div class="ambient__dots">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="ambient__visual ambient__rain" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="ambient__visual ambient__fire" aria-hidden="true">
+      <span class="glow"></span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="ambient__visual ambient__ocean" aria-hidden="true"><i></i></div>
+    <div class="ambient__visual ambient__forest" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="ambient__visual ambient__night" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </div>
+
+  <div class="bubbles" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation"></aside>
+
+    <div class="app-main">
+      <header id="topbar" class="topbar"></header>
+      <main id="main" tabindex="-1"></main>
+    </div>
+
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Main navigation"></nav>
+  </div>
+
+  <div id="name-gate" class="name-gate" hidden></div>
+  <div id="toast" class="toast-stack" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+﻿{
+  "route": "train",
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "scrollHeight": 900
+  },
+  "overflow": [],
+  "clipped": [],
+  "emptyPanels": [],
+  "badControls": [],
+  "overlaps": [],
+  "focusVisibleCount": 0,
+  "focusOutOfCompliance": "not checked"
+}

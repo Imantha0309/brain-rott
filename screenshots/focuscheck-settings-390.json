@@ -1,0 +1,15 @@
+﻿{
+  "route": "settings",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "scrollHeight": 1298
+  },
+  "overflow": [],
+  "clipped": [],
+  "emptyPanels": [],
+  "badControls": [],
+  "overlaps": [],
+  "focusVisibleCount": 14,
+  "focusOutOfCompliance": []
+}

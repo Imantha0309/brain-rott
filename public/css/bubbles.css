@@ -1,0 +1,222 @@
+/* Calm bubble underlay. Only this file styles the independent background layer. */
+
+:root {
+  --bubble-sage-rim: rgba(63, 122, 110, .42);
+  --bubble-sage-fill: rgba(63, 122, 110, .07);
+  --bubble-sage-shadow: rgba(11, 26, 26, .05);
+  --bubble-sage-glint: rgba(244, 241, 234, .8);
+  --bubble-paper-rim: rgba(11, 26, 26, .24);
+  --bubble-paper-fill: rgba(63, 122, 110, .035);
+  --bubble-paper-shadow: rgba(11, 26, 26, .045);
+  --bubble-paper-glint: rgba(244, 241, 234, .7);
+  --bubble-yellow-rim: rgba(232, 197, 71, .25);
+  --bubble-yellow-fill: rgba(232, 197, 71, .14);
+  --bubble-yellow-shadow: rgba(232, 197, 71, .08);
+  --bubble-yellow-glint: rgba(244, 241, 234, .45);
+  --bubble-outline-rim: rgba(63, 122, 110, .3);
+  --bubble-outline-fill: rgba(63, 122, 110, 0);
+  --bubble-outline-shadow: rgba(11, 26, 26, 0);
+  --bubble-outline-glint: rgba(244, 241, 234, .45);
+  --bubble-ring: rgba(63, 122, 110, .32);
+}
+
+html[data-theme='dark'] {
+  --bubble-sage-rim: rgba(244, 241, 234, .36);
+  --bubble-sage-fill: rgba(63, 122, 110, .15);
+  --bubble-sage-shadow: rgba(11, 26, 26, .2);
+  --bubble-sage-glint: rgba(244, 241, 234, .55);
+  --bubble-paper-rim: rgba(244, 241, 234, .3);
+  --bubble-paper-fill: rgba(244, 241, 234, .035);
+  --bubble-paper-shadow: rgba(11, 26, 26, .16);
+  --bubble-paper-glint: rgba(244, 241, 234, .6);
+  --bubble-yellow-rim: rgba(232, 197, 71, .22);
+  --bubble-yellow-fill: rgba(232, 197, 71, .12);
+  --bubble-yellow-shadow: rgba(11, 26, 26, .14);
+  --bubble-yellow-glint: rgba(244, 241, 234, .4);
+  --bubble-outline-rim: rgba(244, 241, 234, .28);
+  --bubble-outline-fill: rgba(244, 241, 234, 0);
+  --bubble-outline-shadow: rgba(11, 26, 26, 0);
+  --bubble-outline-glint: rgba(244, 241, 234, .4);
+  --bubble-ring: rgba(244, 241, 234, .26);
+}
+
+.bubbles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  contain: layout paint;
+  --px: 0px;
+  --py: 0px;
+  --speed: 1;
+}
+
+html[data-bubbles='off'] .bubbles { display: none; }
+
+.bubble {
+  position: absolute;
+  left: var(--x, 50%);
+  bottom: -18vh;
+  width: var(--size, 12px);
+  height: var(--size, 12px);
+  opacity: 0;
+  animation: bubble-rise calc(var(--dur, 30s) * var(--speed, 1)) linear var(--delay, 0s) infinite;
+}
+
+.bubble__float {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  translate: calc(var(--px, 0px) * var(--drift, .5)) calc(var(--py, 0px) * var(--drift, .5));
+  transition: translate 220ms linear;
+  animation: bubble-sway var(--sway-dur, 9s) ease-in-out var(--sway-delay, 0s) infinite alternate;
+}
+.bubble--mid .bubble__float,
+.bubble--near .bubble__float,
+.bubble--wave .bubble__float {
+  animation:
+    bubble-sway var(--sway-dur, 9s) ease-in-out var(--sway-delay, 0s) infinite alternate,
+    bubble-breathe var(--breathe-dur, 7s) ease-in-out var(--breathe-delay, 0s) infinite alternate;
+}
+
+.bubble__core {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--bubble-rim);
+  border-radius: 50%;
+  background-color: transparent;
+  box-shadow:
+    inset 0 0 calc(var(--size, 12px) * .45) var(--bubble-fill),
+    inset -1px -2px 8px var(--bubble-shadow);
+  transition:
+    border-color 400ms var(--ease-in-out),
+    box-shadow 400ms var(--ease-in-out),
+    background-color 400ms var(--ease-in-out),
+    opacity 220ms var(--ease-out);
+}
+.bubble__core::after {
+  content: '';
+  position: absolute;
+  left: 12%;
+  top: 12%;
+  width: 52%;
+  height: 52%;
+  border-top: 1px solid var(--bubble-glint);
+  border-left: 1px solid var(--bubble-glint);
+  border-radius: 50%;
+  opacity: .62;
+  transform: rotate(-24deg);
+  animation: bubble-glint-wobble var(--glint-dur, 7s) ease-in-out var(--glint-delay, 0s) infinite alternate;
+  transition: border-color 400ms var(--ease-in-out);
+}
+
+.bubble--sage { --bubble-rim: var(--bubble-sage-rim); --bubble-fill: var(--bubble-sage-fill); --bubble-shadow: var(--bubble-sage-shadow); --bubble-glint: var(--bubble-sage-glint); }
+.bubble--paper { --bubble-rim: var(--bubble-paper-rim); --bubble-fill: var(--bubble-paper-fill); --bubble-shadow: var(--bubble-paper-shadow); --bubble-glint: var(--bubble-paper-glint); }
+.bubble--yellow { --bubble-rim: var(--bubble-yellow-rim); --bubble-fill: var(--bubble-yellow-fill); --bubble-shadow: var(--bubble-yellow-shadow); --bubble-glint: var(--bubble-yellow-glint); }
+.bubble--outline { --bubble-rim: var(--bubble-outline-rim); --bubble-fill: var(--bubble-outline-fill); --bubble-shadow: var(--bubble-outline-shadow); --bubble-glint: var(--bubble-outline-glint); }
+.bubble--outline .bubble__core { box-shadow: none; }
+
+.bubble.has-blur .bubble__core { filter: blur(var(--blur, 1px)); }
+
+.bubbles:not(.paused):not(.is-static) .bubble,
+.bubbles:not(.paused):not(.is-static) .bubble__float,
+.bubbles:not(.paused):not(.is-static) .bubble__core::after { will-change: transform, opacity; }
+
+.bubbles.paused .bubble,
+.bubbles.paused .bubble__float,
+.bubbles.paused .bubble__core,
+.bubbles.paused .bubble__core::after,
+.bubbles.is-static .bubble,
+.bubbles.is-static .bubble__float,
+.bubbles.is-static .bubble__core,
+.bubbles.is-static .bubble__core::after { animation-play-state: paused !important; }
+
+.bubbles.paused .bubble__float,
+.bubbles.is-static .bubble__float { transition: none; }
+
+.bubbles.is-static .bubble {
+  bottom: var(--static-y, 40vh);
+  opacity: var(--op, .2);
+  translate: none;
+  animation: none !important;
+}
+.bubbles.is-static .bubble__float,
+.bubbles.is-static .bubble__core,
+.bubbles.is-static .bubble__core::after {
+  animation: none !important;
+  transform: none;
+  scale: 1;
+  translate: 0 0;
+}
+
+.bubble--cluster {
+  animation-name: bubble-rise;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+.bubble.is-wave {
+  animation: bubble-wave calc(7s * var(--speed, 1)) linear var(--wave-delay, 0s) both;
+}
+.bubble.is-popping .bubble__core {
+  animation: bubble-pop 220ms var(--ease-out) forwards;
+}
+.bubble.is-boosted .bubble__core {
+  animation: bubble-boost 4s var(--ease-in-out);
+}
+
+.bubble-ring {
+  position: absolute;
+  left: var(--ring-x);
+  top: var(--ring-y);
+  width: var(--ring-size);
+  height: var(--ring-size);
+  margin: calc(var(--ring-size) / -2) 0 0 calc(var(--ring-size) / -2);
+  border: 1px solid var(--bubble-ring);
+  border-radius: 50%;
+  opacity: 0;
+  animation: bubble-ring 260ms var(--ease-out) forwards;
+}
+
+@keyframes bubble-rise {
+  0% { translate: 0 0; opacity: 0; }
+  10% { opacity: var(--op, .2); }
+  90% { opacity: var(--op, .2); }
+  100% { translate: 0 -130vh; opacity: 0; }
+}
+@keyframes bubble-wave {
+  0% { translate: 0 0; opacity: 0; }
+  10% { opacity: var(--op, .2); }
+  90% { opacity: var(--op, .2); }
+  100% { translate: 0 -130vh; opacity: 0; }
+}
+@keyframes bubble-sway {
+  from { transform: translateX(calc(var(--sway, 18px) * -1)); }
+  to { transform: translateX(var(--sway, 18px)); }
+}
+@keyframes bubble-breathe {
+  from { scale: 1; }
+  to { scale: 1.04; }
+}
+@keyframes bubble-glint-wobble {
+  from { transform: rotate(-30deg); }
+  to { transform: rotate(-18deg); }
+}
+@keyframes bubble-pop {
+  to { scale: 1.25; opacity: 0; }
+}
+@keyframes bubble-boost {
+  0%, 100% { translate: 0 0; }
+  45% { translate: 0 -28px; }
+}
+@keyframes bubble-ring {
+  from { scale: .5; opacity: .5; }
+  to { scale: 1.8; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubbles .bubble,
+  .bubbles .bubble__float,
+  .bubbles .bubble__core,
+  .bubbles .bubble__core::after { animation: none !important; transition: none !important; }
+}

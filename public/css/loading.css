@@ -1,0 +1,137 @@
+/* First-load gate. Finite animations only; the node is removed when ready. */
+
+.loader {
+  --loader-fade: 480ms;
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--ink);
+  color: var(--paper);
+  animation: loader-enter 220ms var(--ease-out) both;
+}
+.loader[hidden] { display: none; }
+.loader.is-done { animation: loader-leave var(--loader-fade) var(--ease-in-out) forwards; }
+
+.loader__sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.loader__sky::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(80vw, 720px);
+  height: min(80vw, 720px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(63, 122, 110, .24), transparent 68%);
+  pointer-events: none;
+}
+
+.loader__angel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(148px, 18vw, 232px);
+  height: auto;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  animation: angel-fall 1500ms var(--ease-out) 100ms both;
+}
+.loader__halo { fill: none; stroke: var(--accent); stroke-width: 2; opacity: .7; }
+.loader__wing { fill: rgba(244, 241, 234, .72); }
+.loader__wing--left { opacity: .82; }
+.loader__wing--right { opacity: .62; }
+.loader__dress { fill: var(--paper); }
+.loader__face { fill: #E4DFD2; }
+.loader__hair { fill: var(--teal-deep); }
+
+.loader__wind i {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 46vh;
+  opacity: 0;
+  background: linear-gradient(to bottom, transparent, rgba(244, 241, 234, .55), transparent);
+  animation: wind-rush 1200ms linear 180ms 2 both;
+}
+.loader__wind i:nth-child(1) { left: 8%; animation-delay: 120ms; }
+.loader__wind i:nth-child(2) { left: 21%; animation-delay: 340ms; }
+.loader__wind i:nth-child(3) { left: 34%; animation-delay: 80ms; }
+.loader__wind i:nth-child(4) { left: 47%; animation-delay: 460ms; }
+.loader__wind i:nth-child(5) { left: 62%; animation-delay: 220ms; }
+.loader__wind i:nth-child(6) { left: 77%; animation-delay: 400ms; }
+.loader__wind i:nth-child(7) { left: 91%; animation-delay: 180ms; }
+
+.loader__clouds { position: absolute; inset: 0; }
+.loader__cloud {
+  position: absolute;
+  width: clamp(150px, 20vw, 280px);
+  height: auto;
+  opacity: 0;
+  animation: cloud-rise 1500ms var(--ease-out) 220ms both;
+}
+.loader__cloud path { fill: rgba(244, 241, 234, .22); }
+.loader__cloud--1 { left: -4%; bottom: 5%; animation-delay: 140ms; }
+.loader__cloud--2 { left: 26%; bottom: -6%; width: clamp(120px, 15vw, 210px); animation-delay: 420ms; }
+.loader__cloud--3 { right: 12%; bottom: 2%; width: clamp(170px, 24vw, 330px); animation-delay: 260ms; }
+.loader__cloud--4 { right: -6%; bottom: -10%; width: clamp(130px, 17vw, 240px); animation-delay: 520ms; }
+
+.loader__copy {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: var(--space-1);
+  justify-items: center;
+  margin-top: min(46vh, 360px);
+  text-align: center;
+}
+.loader__eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.loader__status { margin: 0; font-size: 15px; color: rgba(244, 241, 234, .82); }
+.loader__count { margin: 0; font-size: 12px; color: rgba(244, 241, 234, .5); }
+
+@keyframes loader-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes loader-leave {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes angel-fall {
+  0% { opacity: 0; transform: translate(-50%, -140%) rotate(-8deg); }
+  24% { opacity: 1; }
+  100% { opacity: 1; transform: translate(-50%, -50%) rotate(2deg); }
+}
+@keyframes wind-rush {
+  0% { opacity: 0; transform: translate3d(0, 120px, 0) rotate(12deg); }
+  32% { opacity: .7; }
+  100% { opacity: 0; transform: translate3d(0, -140px, 0) rotate(12deg); }
+}
+@keyframes cloud-rise {
+  from { opacity: 0; transform: translate3d(0, 150px, 0); }
+  to { opacity: 1; transform: translate3d(0, -12px, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader,
+  .loader *,
+  .loader *::before,
+  .loader *::after { animation: none !important; transition: none !important; }
+  .loader__angel { opacity: 1; transform: translate(-50%, -50%); }
+  .loader__wind i { opacity: .35; }
+  .loader__cloud { opacity: .7; transform: none; }
+}

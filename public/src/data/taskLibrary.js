@@ -1,0 +1,61 @@
+// Fifty fixed blocks. The planner only reads this list; it never changes it.
+const rows = [
+  { id: 1, name: 'Wake up and drink water', minutes: 10, category: 'Routine', energy: 'low', window: 'early', art: 'wake-up', why: 'Your brain is dry after sleep. A glass of water costs nothing.' },
+  { id: 2, name: 'Make the bed, open curtains', minutes: 5, category: 'Routine', energy: 'low', window: 'early', art: 'wake-up', why: 'A tidy corner and real light tell your body the day has started.' },
+  { id: 3, name: 'Sunlight walk', minutes: 20, category: 'Health', energy: 'low', window: 'early', art: 'morning-walk', why: 'Daylight early sets your body clock. Your sleep later thanks you.' },
+  { id: 4, name: 'Stretch and mobility', minutes: 10, category: 'Health', energy: 'low', window: 'early', art: 'exercise', why: 'Ten slow minutes undo a night of sitting still. Keep it gentle.' },
+  { id: 5, name: 'Breathing / meditation', minutes: 10, category: 'Mind', energy: 'low', window: 'early', art: 'relax', why: 'A quiet ten minutes lowers the noise before the day gets loud.' },
+  { id: 6, name: 'Three-line journal', minutes: 10, category: 'Mind', energy: 'low', window: 'early', art: 'personal-rest', why: 'Write what matters, what you feel, and one small promise.' },
+  { id: 7, name: "Pick today's top three", minutes: 10, category: 'Planning', energy: 'med', window: 'early', art: 'personal-rest', why: 'Three clear wins beat a long list you never finish.' },
+  { id: 8, name: 'Shower', minutes: 15, category: 'Routine', energy: 'low', window: 'early', art: 'shower-breakfast', why: 'Cold or warm, it marks the line between sleeping and working.' },
+  { id: 9, name: 'Protein breakfast', minutes: 25, category: 'Meal', energy: 'low', window: 'early', art: 'shower-breakfast', why: 'Food with protein keeps you steady until lunch. Skip the sugar rush.' },
+  { id: 10, name: "Review yesterday's notes", minutes: 15, category: 'Memory', energy: 'med', window: 'morning', art: 'university-study', why: 'A short look back makes tomorrow easier to recall.' },
+  { id: 11, name: 'Deep work block: hardest task', minutes: 90, category: 'Focus', energy: 'high', window: 'morning', art: 'programming', why: 'The hardest thing, while your mind is fresh. Phone in another room.' },
+  { id: 12, name: 'Deep work block: second task', minutes: 90, category: 'Focus', energy: 'high', window: 'morning', art: 'university-study', why: 'One hard thing at a time. Finish this before you open anything else.' },
+  { id: 13, name: 'Active-recall study session', minutes: 60, category: 'Study', energy: 'high', window: 'morning', art: 'memory', why: 'Close the notes first. Pull the answer out of your own head.' },
+  { id: 14, name: 'Coding practice', minutes: 60, category: 'Coding', energy: 'high', window: 'morning', art: 'programming', why: 'Small problems, done often, teach more than one giant tutorial.' },
+  { id: 15, name: 'Build your project', minutes: 90, category: 'Project', energy: 'high', window: 'afternoon', art: 'portfolio', why: 'One visible change to something you own. Ship it, then fix it.' },
+  { id: 16, name: 'Read a technical book', minutes: 30, category: 'Learning', energy: 'med', window: 'any', art: 'university-study', why: 'Thirty pages a day becomes a shelf of knowledge. Keep a pencil close.' },
+  { id: 17, name: 'Write or document', minutes: 45, category: 'Focus', energy: 'med', window: 'afternoon', art: 'personal-rest', why: 'Writing exposes the gaps in your thinking. That is the point.' },
+  { id: 18, name: 'Problem-solving drills', minutes: 45, category: 'Coding', energy: 'high', window: 'morning', art: 'programming', why: 'Practise the shape of problems, not just the syntax of answers.' },
+  { id: 19, name: 'Online course lesson', minutes: 45, category: 'Learning', energy: 'med', window: 'afternoon', art: 'english', why: 'One lesson, one note, one thing you can use. Do not binge.' },
+  { id: 20, name: 'Language practice', minutes: 30, category: 'Language', energy: 'med', window: 'afternoon', art: 'english', why: 'Say it out loud before you write it. Your ear needs the practice.' },
+  { id: 21, name: 'Email and messages batch', minutes: 30, category: 'Admin', energy: 'low', window: 'midday', art: 'personal-rest', why: 'Messages in one short batch stop them cutting up your morning.' },
+  { id: 22, name: 'Errands and admin', minutes: 30, category: 'Admin', energy: 'low', window: 'afternoon', art: 'personal-rest', why: 'The small jobs have a home. They no longer hover over you.' },
+  { id: 23, name: 'Meetings or calls', minutes: 45, category: 'Work', energy: 'med', window: 'midday', art: 'personal-rest', why: 'Put calls in the middle of the day. Save the quiet hours for thinking.' },
+  { id: 24, name: 'Reach out to one person', minutes: 15, category: 'Career', energy: 'med', window: 'midday', art: 'personal-rest', why: 'One honest message a day builds a network without feeling forced.' },
+  { id: 25, name: 'Update portfolio or CV', minutes: 30, category: 'Career', energy: 'med', window: 'afternoon', art: 'portfolio', why: 'Show the work while it is fresh. Future you will not remember it.' },
+  { id: 26, name: 'Applications and outreach', minutes: 45, category: 'Career', energy: 'med', window: 'midday', art: 'portfolio', why: 'Applications are a numbers game. Make the next one today.' },
+  { id: 27, name: 'Spaced-repetition cards', minutes: 20, category: 'Memory', energy: 'med', window: 'any', art: 'memory', why: 'Short reviews on different days beat one long cram the night before.' },
+  { id: 28, name: 'Teach it back out loud', minutes: 20, category: 'Memory', energy: 'med', window: 'afternoon', art: 'memory', why: 'If you can explain it simply, you actually know it.' },
+  { id: 29, name: 'Draw a mind map', minutes: 20, category: 'Memory', energy: 'med', window: 'afternoon', art: 'memory', why: 'A page of links shows the shape of a subject faster than notes.' },
+  { id: 30, name: 'Practice test or past paper', minutes: 60, category: 'Study', energy: 'high', window: 'morning', art: 'university-study', why: 'Testing yourself finds the weak spots. Reading does not.' },
+  { id: 31, name: 'Learn one new thing', minutes: 20, category: 'Learning', energy: 'low', window: 'evening', art: 'university-study', why: 'One small curiosity each evening keeps your mind moving.' },
+  { id: 32, name: 'Strength training', minutes: 60, category: 'Health', energy: 'high', window: 'afternoon', art: 'exercise', why: 'Muscle gives your body a reserve. Start lighter than you want to.' },
+  { id: 33, name: 'Cardio or run', minutes: 40, category: 'Health', energy: 'high', window: 'early', art: 'morning-walk', why: 'A steady run clears your head. Keep it easy enough to talk.' },
+  { id: 34, name: 'Yoga', minutes: 30, category: 'Health', energy: 'low', window: 'evening', art: 'relax', why: 'Slow movement tells your body the day is ending well.' },
+  { id: 35, name: 'Walk after lunch', minutes: 15, category: 'Health', energy: 'low', window: 'midday', art: 'morning-walk', why: 'A short walk settles your blood sugar and wakes your eyes.' },
+  { id: 36, name: 'Posture and eye break', minutes: 5, category: 'Health', energy: 'low', window: 'any', art: 'exercise', why: 'Stand up and look far away. Five minutes protects the long hours.' },
+  { id: 37, name: 'Stand up, look far away', minutes: 5, category: 'Rest', energy: 'low', window: 'any', art: 'break-sounds', why: 'Your eyes need distance as much as your body needs movement.' },
+  { id: 38, name: 'Lunch away from the screen', minutes: 45, category: 'Meal', energy: 'low', window: 'midday', art: 'lunch', why: 'A real break at lunch gives the afternoon somewhere to start.' },
+  { id: 39, name: 'Dinner', minutes: 45, category: 'Meal', energy: 'low', window: 'evening', art: 'dinner', why: 'Eat without a lecture video. The pause matters as much as the food.' },
+  { id: 40, name: 'Snack and water', minutes: 10, category: 'Meal', energy: 'low', window: 'afternoon', art: 'lunch', why: 'A small snack stops the 4 pm crash from eating your evening.' },
+  { id: 41, name: 'Power nap', minutes: 20, category: 'Rest', energy: 'low', window: 'afternoon', art: 'break-sleep', why: 'Twenty minutes, not an hour. Longer and you wake up groggy.' },
+  { id: 42, name: 'Free time or hobby', minutes: 60, category: 'Rest', energy: 'low', window: 'evening', art: 'free-time', why: 'Rest is part of the work. Protect it like a meeting.' },
+  { id: 43, name: 'Call or see a friend', minutes: 45, category: 'Social', energy: 'low', window: 'evening', art: 'free-time', why: 'People are part of a good day. Put them in the plan, not the leftovers.' },
+  { id: 44, name: 'Music or creative play', minutes: 30, category: 'Rest', energy: 'low', window: 'evening', art: 'break-sounds', why: 'Make something with no goal attached. Your mind needs that room.' },
+  { id: 45, name: 'Fresh air outside', minutes: 30, category: 'Health', energy: 'low', window: 'afternoon', art: 'morning-walk', why: 'Air and distance reset your attention faster than another scroll.' },
+  { id: 46, name: 'Tidy and reset the room', minutes: 15, category: 'Routine', energy: 'low', window: 'evening', art: 'personal-rest', why: 'Fifteen minutes of tidying makes tomorrow feel lighter.' },
+  { id: 47, name: 'Prepare tomorrow', minutes: 15, category: 'Planning', energy: 'low', window: 'evening', art: 'personal-rest', why: 'Set out the first step. Morning you should not have to decide.' },
+  { id: 48, name: 'Gratitude and reflection', minutes: 10, category: 'Mind', energy: 'low', window: 'evening', art: 'relax', why: 'Name one thing that went well. It trains your eye to notice.' },
+  { id: 49, name: 'Screens off, wind down', minutes: 45, category: 'Rest', energy: 'low', window: 'evening', art: 'relax', why: 'Bright screens tell your brain it is noon. Dim everything.' },
+  { id: 50, name: 'Sleep', minutes: 480, category: 'Rest', energy: 'low', window: 'any', art: 'sleep', why: 'Eight hours is the target. Guard it like the first meeting.' },
+];
+
+export const TASK_LIBRARY = Object.freeze(rows.map((row) => Object.freeze(row)));
+
+export const TASK_IDS = Object.freeze(TASK_LIBRARY.map((task) => task.id));
+
+export function taskById(id, library = TASK_LIBRARY) {
+  return library.find((task) => Number(task.id) === Number(id)) || null;
+}

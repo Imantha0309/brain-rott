@@ -1,0 +1,37 @@
+{
+  "name": "brain-upgrade",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node --watch server/index.js",
+    "start": "node server/index.js",
+    "test": "vitest run",
+    "check:copy": "node scripts/check-copy.mjs",
+    "check:bubbles": "node scripts/check-bubbles.mjs",
+    "check:planner": "node scripts/check-planner.mjs",
+    "check:planner-ui": "node scripts/check-planner-ui.mjs",
+    "check:planner-flows": "node scripts/check-planner-flows.mjs",
+    "check:behavior": "node scripts/check-behavior.mjs",
+    "check:motion-sound": "node scripts/check-motion-sound.mjs",
+    "check:loading": "node scripts/check-loading-music.mjs"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "lucide-static": "^1.81.0",
+    "playwright": "^1.65.1",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  }
+}

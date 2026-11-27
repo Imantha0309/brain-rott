@@ -1,0 +1,15 @@
+﻿{
+  "route": "calendar",
+  "viewport": {
+    "width": 768,
+    "height": 900,
+    "scrollHeight": 1818
+  },
+  "overflow": [],
+  "clipped": [],
+  "emptyPanels": [],
+  "badControls": [],
+  "overlaps": [],
+  "focusVisibleCount": 0,
+  "focusOutOfCompliance": "not checked"
+}

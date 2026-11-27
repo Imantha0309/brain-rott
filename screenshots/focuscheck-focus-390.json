@@ -1,0 +1,15 @@
+﻿{
+  "route": "focus",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "scrollHeight": 1670
+  },
+  "overflow": [],
+  "clipped": [],
+  "emptyPanels": [],
+  "badControls": [],
+  "overlaps": [],
+  "focusVisibleCount": 15,
+  "focusOutOfCompliance": []
+}
